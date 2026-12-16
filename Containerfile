@@ -1,5 +1,5 @@
 # First build stage to compile Geos PHP extension
-FROM docker.io/alpine:3.19.0 AS geos-build
+FROM docker.io/alpine:3.25 AS geos-build
 
 RUN apk add --no-cache \
 	git \
@@ -18,7 +18,7 @@ RUN ./configure --with-php-config=/usr/bin/php-config83
 RUN make
 
 # Second stage to build working container image
-FROM docker.io/alpine:3.19.0
+FROM docker.io/alpine:3.25
 
 EXPOSE 80 443
 
